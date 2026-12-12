@@ -12,78 +12,165 @@
 <meta property="og:url" content="https://openfauna.org/">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--pine:#2F5D50;--olive:#6E8B3D;--amber:#E09F3E;--red:#C0392B;--cream:#F6F2E9;--ink:#2B2A24;--line:#E2DCCD}
+:root{--pine:#2F5D50;--pine-dark:#244840;--olive:#6E8B3D;--amber:#E09F3E;--red:#C0392B;--cream:#F6F2E9;--ink:#2B2A24;--line:#E2DCCD;--muted:#4a4940;--gap:clamp(48px,8vw,88px)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{background:var(--pine);color:var(--cream);padding:20px 0 34px}
-.topbar{display:flex;justify-content:space-between;align-items:center}
-.logo-img{height:48px;width:auto;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+
+/* slim brand bar */
+.topbar-wrap{background:var(--pine)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo-img{height:40px;width:auto;display:block}
 .lang{display:flex;gap:10px;font-size:13px}
 .lang a{color:var(--cream);opacity:.65;text-decoration:none}
 .lang a.on{opacity:1;font-weight:700;text-decoration:underline}
-header h1{margin:28px 0 10px;font:700 clamp(28px,5.5vw,42px)/1.15 Georgia,"Times New Roman",serif;max-width:680px}
-header p{margin:0;max-width:600px;opacity:.95;font-size:17px}
-main{padding:36px 0 10px}
-section{margin-bottom:42px}
-h2{font:700 22px/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin:0 0 16px}
-.cards{display:grid;gap:14px}
-.card{background:#fff;border-radius:14px;padding:18px 18px 20px;box-shadow:0 1px 2px rgba(47,93,80,.08);border-left:6px solid var(--line)}
-.card.live{border-left-color:var(--amber)}
-.card.dev{border-left-color:var(--olive)}
-.card.idea{border-left-color:var(--line)}
-.card .b{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:8px}
-.card.live .b{background:var(--amber);color:var(--ink)}
-.card.dev .b{background:#E8EDDD;color:#4c6329}
-.card.idea .b{background:#F1ECE0;color:#6b6a60}
-.card h3{margin:0 0 6px;font-size:18px}
-.card p{margin:0 0 10px;font-size:15px;color:#4a4940}
-.card a{color:var(--pine);font-weight:700;font-size:14px;text-decoration:none}
-.card a:hover{text-decoration:underline}
-.principios{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.principios li{background:#fff;border-radius:10px;padding:12px 16px;font-size:15px}
-.principios b{color:var(--pine)}
+
+/* hero */
+.hero{padding:var(--gap) 0 calc(var(--gap) * .75)}
+.hero-grid{display:grid;gap:34px;align-items:center}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.05fr 1fr;gap:50px}}
+.hero-copy h1{margin:0 0 18px;font:700 clamp(32px,6vw,52px)/1.12 Georgia,"Times New Roman",serif;color:var(--pine)}
+.hero-copy .lead{margin:0;font-size:18px;line-height:1.55;color:var(--muted);max-width:46ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-top:30px}
+.btn{display:inline-block;background:var(--pine);color:var(--cream);font-weight:700;font-size:15px;padding:13px 24px;border-radius:999px;text-decoration:none}
+.btn:hover{background:var(--pine-dark)}
+.btn-quiet{display:inline-flex;align-items:center;gap:6px;color:var(--pine);font-weight:600;font-size:15px;text-decoration:none}
+.btn-quiet:hover{text-decoration:underline}
+.hero-photo{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 14px 34px rgba(47,93,80,.18)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media(prefers-reduced-motion:no-preference){
+.hero-copy{animation:rise .6s ease both}
+.hero-photo{animation:rise .7s .08s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+}
+
+main{padding:0}
+section{padding:var(--gap) 0}
+#proyectos{padding-top:0}
+#principios,#contacto{border-top:1px solid var(--line)}
+h2{font:700 26px/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin:0 0 26px}
+
+/* featured (LIVE) project */
+.project-feat{display:flex;gap:24px;align-items:flex-start;background:#fff;border-radius:20px;padding:30px 30px 32px;box-shadow:0 1px 3px rgba(47,93,80,.1);margin-bottom:18px}
+.project-feat-icon{flex:none;width:58px;height:58px;border-radius:14px;background:#EFEADA;display:flex;align-items:center;justify-content:center;color:var(--pine)}
+.project-feat-icon svg{width:30px;height:30px}
+.project-feat-body h3{margin:12px 0 10px;font-size:23px}
+.project-feat-body p{margin:0 0 20px;font-size:15.5px;color:var(--muted);max-width:60ch}
+
+.b{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.b-live{background:var(--amber);color:var(--ink)}
+.b-dev{background:#E8EDDD;color:#4c6329}
+.b-soon{background:#F1ECE0;color:#6b6a60}
+
+/* minor projects */
+.project-grid-minor{display:grid;gap:14px}
+@media(min-width:640px){.project-grid-minor{grid-template-columns:1fr 1fr}}
+.project-minor{background:#fff;border-radius:16px;padding:22px 22px 24px}
+.project-minor-icon{width:42px;height:42px;border-radius:10px;background:#EFEADA;display:flex;align-items:center;justify-content:center;color:var(--pine);margin-bottom:14px}
+.project-minor-icon svg{width:22px;height:22px}
+.project-minor h3{margin:0 0 6px;font-size:17px}
+.project-minor p{margin:0;font-size:14.5px;color:var(--muted)}
+
+/* principles, 2x2 */
+.principios-grid{display:grid;gap:26px 30px}
+@media(min-width:640px){.principios-grid{grid-template-columns:1fr 1fr}}
+.principio b{display:block;font:700 24px/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin-bottom:7px}
+.principio span{font-size:15px;color:var(--muted)}
+
 #contacto a{color:var(--pine);font-weight:600}
-.note{background:#fff;border-left:5px solid var(--olive);border-radius:10px;padding:10px 14px;font-size:14px;color:#4a4940;margin-top:14px}
-footer{padding:20px 0 40px;font-size:13px;color:#6b6a60;border-top:1px solid var(--line);margin-top:10px}
-@media(min-width:640px){.cards{grid-template-columns:repeat(3,1fr)}}
+.note{background:#fff;border-left:5px solid var(--olive);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--muted);margin-top:16px}
+
+/* footer */
+.site-footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:13px;color:#6b6a60}
+.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:center;margin-bottom:12px}
+.footer-row .lang a{color:#6b6a60;opacity:1}
+.footer-row .lang a.on{color:var(--pine);font-weight:700;text-decoration:underline}
+.credits{margin:0;max-width:72ch}
+.credits a{color:var(--pine)}
 </style></head><body>
-<header><div class="wrap">
-<div class="topbar"><img class="logo-img" src="/assets/logo-dark.png" alt="OpenFauna" height="48">
-<nav class="lang"><a href="/" class="on">ES</a><a href="/en/">EN</a></nav></div>
-<h1>Tecnología abierta para proteger a los animales</h1>
-<p>Construimos herramientas gratuitas y de código abierto que quitan trabajo a quienes ya dedican su tiempo a cuidar animales.</p>
+
+<header class="topbar-wrap"><div class="wrap topbar">
+<img class="logo-img" src="/assets/logo-dark.png" alt="OpenFauna" height="40">
+<nav class="lang"><a href="/" class="on">ES</a><a href="/en/">EN</a></nav>
 </div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<h1>Tecnología abierta para proteger a los animales</h1>
+<p class="lead">Construimos herramientas gratuitas y de código abierto que quitan trabajo a quienes ya dedican su tiempo a cuidar animales.</p>
+<div class="cta-row">
+<a class="btn" href="#proyectos">Ver proyectos</a>
+<a class="btn-quiet" href="https://github.com/openfauna">Código ↗</a>
+</div>
+</div>
+<figure class="hero-photo">
+<picture>
+<source srcset="/assets/photos/hero.webp" type="image/webp">
+<img src="/assets/photos/hero.jpg" alt="Colonia de gatos callejeros comiendo en una escollera junto al mar" loading="eager">
+</picture>
+</figure>
+</div></section>
+
 <main class="wrap">
+
 <section id="proyectos">
 <h2>Proyectos</h2>
-<div class="cards">
-<article class="card live"><span class="b">LIVE</span>
+<div class="project-feat">
+<div class="project-feat-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 15.5h6M9 8.5h3"/></svg>
+</div>
+<div class="project-feat-body">
+<span class="b b-live">LIVE</span>
 <h3>Presupuestos municipales</h3>
 <p>Revisa cada día el BOP de Alicante y avisa cuándo se abre el plazo para reclamar el presupuesto de tu ayuntamiento, con modelo de escrito y guía para presentarlo.</p>
-<a href="https://presupuestos.openfauna.org">Ver proyecto →</a></article>
-<article class="card dev"><span class="b">En desarrollo</span>
+<a class="btn" href="https://presupuestos.openfauna.org">Ver proyecto →</a>
+</div>
+</div>
+<div class="project-grid-minor">
+<article class="project-minor">
+<div class="project-minor-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7 10 4h4l2 3"/><circle cx="12" cy="13.5" r="3.4"/></svg>
+</div>
+<span class="b b-dev">En desarrollo</span>
 <h3>Trampa selectiva inteligente</h3>
-<p>Trampa viva con cámara e inteligencia artificial para capturas selectivas en programas CER/TNR, con aviso por LTE en cuanto se activa.</p></article>
-<article class="card idea"><span class="b">Idea</span>
+<p>Trampa viva con cámara e inteligencia artificial para capturas selectivas en programas CER/TNR, con aviso por LTE en cuanto se activa.</p>
+</article>
+<article class="project-minor">
+<div class="project-minor-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20v-2.5c-2-.3-3-1.6-3-3 0-.8.3-1.3.8-2C6.3 11.6 6 10.4 6 9c0-.9.3-1.6.7-2.3.3.3.9.6 1.5.8A4 4 0 0 1 12 6c.9 0 1.7.3 2.3.8.5-.3 1-.5 1.4-.8.4.7.7 1.4.7 2.3 0 1.1-.3 2.2-1 3.1.5.6.8 1.3.8 2.1 0 1.4-1 2.7-3 3V20"/><circle cx="9.7" cy="10.3" r=".4" fill="currentColor" stroke="none"/><circle cx="14.3" cy="10.3" r=".4" fill="currentColor" stroke="none"/></svg>
+</div>
+<span class="b b-soon">Próximamente</span>
 <h3>Identificación de gatos sin chip</h3>
-<p>Comedero que reconoce por cámara a cada gato de una colonia, uno a uno, sin necesidad de chip.</p></article>
+<p>Comedero que reconoce por cámara a cada gato de una colonia, uno a uno, sin necesidad de chip.</p>
+</article>
 </div>
 </section>
+
 <section id="principios">
 <h2>Principios</h2>
-<ul class="principios">
-<li><b>Abierto</b> — el código de cada herramienta es público.</li>
-<li><b>Independiente</b> — no depende de ninguna asociación ni administración.</li>
-<li><b>Gratuito</b> — para quien lo use.</li>
-<li><b>Sin datos personales</b> — no se recogen datos de quienes visitan o usan las herramientas.</li>
-</ul>
+<div class="principios-grid">
+<div class="principio"><b>Abierto</b><span>El código de cada herramienta es público.</span></div>
+<div class="principio"><b>Independiente</b><span>No depende de ninguna asociación ni administración.</span></div>
+<div class="principio"><b>Gratuito</b><span>Para quien lo use.</span></div>
+<div class="principio"><b>Sin datos personales</b><span>No se recogen datos de quienes visitan o usan las herramientas.</span></div>
+</div>
 </section>
+
 <section id="contacto">
 <h2>Contacto</h2>
 <p>Escribe a <a href="mailto:presupuestos@openfauna.org">presupuestos@openfauna.org</a> (de momento, hasta tener una dirección general).</p>
 <div class="note">Esta web no usa formularios, cookies ni rastreadores. No se recoge ningún dato de quien la visita.</div>
 </section>
+
 </main>
-<footer class="wrap">Proyecto independiente y sin ánimo de lucro.</footer>
+
+<footer class="site-footer"><div class="wrap">
+<div class="footer-row">
+<span>Proyecto independiente y sin ánimo de lucro.</span>
+<nav class="lang"><a href="/" class="on">ES</a><a href="/en/">EN</a></nav>
+</div>
+<p class="credits">Foto de portada: <a href="https://www.pexels.com/photo/group-of-stray-cats-feeding-by-the-seaside-34465525/">gatos callejeros junto al mar</a>, vía Pexels (uso libre) — foto de archivo temporal, pendiente de sustituir por una propia.</p>
+</div></footer>
+
 </body></html>
