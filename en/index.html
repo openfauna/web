@@ -19,7 +19,7 @@ body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-
 a{color:inherit}
 
 .topbar-wrap{background:var(--pine)}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
 .logo-img{height:40px;width:auto;display:block}
 .lang{display:flex;gap:10px;font-size:13px}
 .lang a{color:var(--cream);opacity:.65;text-decoration:none}
@@ -47,13 +47,22 @@ main{padding:0}
 section{padding:var(--gap) 0}
 #projects{padding-top:0}
 #principles,#contact{border-top:1px solid var(--line)}
-h2{font:700 26px/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin:0 0 26px}
+h2{font:700 clamp(30px,4vw,38px)/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin:0 0 26px}
 
-.project-feat{display:flex;gap:24px;align-items:flex-start;background:#fff;border-radius:20px;padding:30px 30px 32px;box-shadow:0 1px 3px rgba(47,93,80,.1);margin-bottom:18px}
+.project-feat{background:#fff;border-radius:20px;padding:30px 30px 32px;box-shadow:0 1px 3px rgba(47,93,80,.1);margin-bottom:18px}
+.project-feat-top{display:flex;flex-direction:column;gap:14px}
+@media(min-width:640px){.project-feat-top{flex-direction:row;align-items:flex-start;gap:24px}}
 .project-feat-icon{flex:none;width:58px;height:58px;border-radius:14px;background:#EFEADA;display:flex;align-items:center;justify-content:center;color:var(--pine)}
 .project-feat-icon svg{width:30px;height:30px}
 .project-feat-body h3{margin:12px 0 10px;font-size:23px}
 .project-feat-body p{margin:0 0 20px;font-size:15.5px;color:var(--muted);max-width:60ch}
+.project-feat-preview{display:none}
+@media(min-width:860px){
+.project-feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:30px;align-items:center}
+.project-feat-top{height:100%}
+.project-feat-preview{display:block;border-radius:14px;overflow:hidden;aspect-ratio:900/431;box-shadow:0 10px 24px rgba(47,93,80,.16)}
+}
+.project-feat-preview img{width:100%;height:100%;object-fit:cover;display:block}
 
 .b{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
 .b-live{background:var(--amber);color:var(--ink)}
@@ -74,7 +83,7 @@ h2{font:700 26px/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin:0 
 .principio span{font-size:15px;color:var(--muted)}
 
 #contact a{color:var(--pine);font-weight:600}
-.note{background:#fff;border-left:5px solid var(--olive);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--muted);margin-top:16px}
+.note{background:#fff;border-radius:16px;padding:18px 20px;font-size:14px;color:var(--muted);margin-top:16px}
 
 .site-footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:13px;color:#6b6a60}
 .footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:center;margin-bottom:12px}
@@ -111,6 +120,7 @@ h2{font:700 26px/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin:0 
 <section id="projects">
 <h2>Projects</h2>
 <div class="project-feat">
+<div class="project-feat-top">
 <div class="project-feat-icon" aria-hidden="true">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 15.5h6M9 8.5h3"/></svg>
 </div>
@@ -120,6 +130,13 @@ h2{font:700 26px/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin:0 
 <p>Checks the official provincial gazette of Alicante every day and alerts when the window opens to file a claim against your town's budget, with a template and guide.</p>
 <a class="btn" href="https://presupuestos.openfauna.org">View project →</a>
 </div>
+</div>
+<a class="project-feat-preview" href="https://presupuestos.openfauna.org" aria-hidden="true" tabindex="-1">
+<picture>
+<source srcset="/assets/photos/presupuestos-preview.webp" type="image/webp">
+<img src="/assets/photos/presupuestos-preview.png" alt="" loading="lazy">
+</picture>
+</a>
 </div>
 <div class="project-grid-minor">
 <article class="project-minor">
@@ -164,7 +181,7 @@ h2{font:700 26px/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin:0 
 <span>An independent, not-for-profit project.</span>
 <nav class="lang"><a href="/">ES</a><a href="/en/" class="on">EN</a></nav>
 </div>
-<p class="credits">Cover photo: <a href="https://www.pexels.com/photo/group-of-stray-cats-feeding-by-the-seaside-34465525/">stray cats feeding by the sea</a>, via Pexels (free to use) — temporary stock photo, to be replaced with our own.</p>
+<p class="credits">Cover photo: <a href="https://www.pexels.com/photo/group-of-stray-cats-feeding-by-the-seaside-34465525/">stray cats feeding by the sea</a>, via Pexels.</p>
 </div></footer>
 
 </body></html>
