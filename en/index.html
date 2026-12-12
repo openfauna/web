@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenFauna · Open technology to protect animals</title>
+<meta name="description" content="OpenFauna: open, independent and free technology tools for volunteers and animal-welfare associations in Spain.">
+<style>
+:root{--pine:#2F5D50;--olive:#6E8B3D;--amber:#E09F3E;--red:#C0392B;--cream:#F6F2E9;--ink:#2B2A24;--line:#E2DCCD}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:var(--pine);color:var(--cream);padding:20px 0 34px}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.logo{font:700 20px/1 Georgia,"Times New Roman",serif}
+.lang{display:flex;gap:10px;font-size:13px}
+.lang a{color:var(--cream);opacity:.65;text-decoration:none}
+.lang a.on{opacity:1;font-weight:700;text-decoration:underline}
+header h1{margin:28px 0 10px;font:700 clamp(28px,5.5vw,42px)/1.15 Georgia,"Times New Roman",serif;max-width:680px}
+header p{margin:0;max-width:600px;opacity:.95;font-size:17px}
+main{padding:36px 0 10px}
+section{margin-bottom:42px}
+h2{font:700 22px/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin:0 0 16px}
+.cards{display:grid;gap:14px}
+.card{background:#fff;border-radius:14px;padding:18px 18px 20px;box-shadow:0 1px 2px rgba(47,93,80,.08);border-left:6px solid var(--line)}
+.card.live{border-left-color:var(--amber)}
+.card.dev{border-left-color:var(--olive)}
+.card.idea{border-left-color:var(--line)}
+.card .b{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.card.live .b{background:var(--amber);color:var(--ink)}
+.card.dev .b{background:#E8EDDD;color:#4c6329}
+.card.idea .b{background:#F1ECE0;color:#6b6a60}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 10px;font-size:15px;color:#4a4940}
+.card a{color:var(--pine);font-weight:700;font-size:14px;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.principios{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.principios li{background:#fff;border-radius:10px;padding:12px 16px;font-size:15px}
+.principios b{color:var(--pine)}
+#contact a{color:var(--pine);font-weight:600}
+.note{background:#fff;border-left:5px solid var(--olive);border-radius:10px;padding:10px 14px;font-size:14px;color:#4a4940;margin-top:14px}
+footer{padding:20px 0 40px;font-size:13px;color:#6b6a60;border-top:1px solid var(--line);margin-top:10px}
+@media(min-width:640px){.cards{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<header><div class="wrap">
+<div class="topbar"><span class="logo">OpenFauna</span>
+<nav class="lang"><a href="/">ES</a><a href="/en/" class="on">EN</a></nav></div>
+<h1>Open technology to protect animals</h1>
+<p>We build free, open-source tools that take work off the hands of people who already give their time to caring for animals.</p>
+</div></header>
+<main class="wrap">
+<section id="projects">
+<h2>Projects</h2>
+<div class="cards">
+<article class="card live"><span class="b">LIVE</span>
+<h3>Municipal budgets</h3>
+<p>Checks the official provincial gazette of Alicante every day and alerts when the window opens to file a claim against your town's budget, with a template and guide.</p>
+<a href="https://presupuestos.openfauna.org">View project →</a></article>
+<article class="card dev"><span class="b">In development</span>
+<h3>Smart selective trap</h3>
+<p>A live trap with camera and AI for selective TNR/CER captures, with an LTE alert as soon as it triggers.</p></article>
+<article class="card idea"><span class="b">Idea</span>
+<h3>Chip-free cat identification</h3>
+<p>A feeding station that recognises each cat in a colony individually by camera, no chip required.</p></article>
+</div>
+</section>
+<section id="principles">
+<h2>Principles</h2>
+<ul class="principios">
+<li><b>Open</b> — every tool's code is public.</li>
+<li><b>Independent</b> — not tied to any association or authority.</li>
+<li><b>Free</b> — at no cost to whoever uses it.</li>
+<li><b>No personal data</b> — nothing is collected from visitors or users of the tools.</li>
+</ul>
+</section>
+<section id="contact">
+<h2>Contact</h2>
+<p>Write to <a href="mailto:presupuestos@openfauna.org">presupuestos@openfauna.org</a> (for now, until there is a general address).</p>
+<div class="note">This site uses no forms, cookies or trackers. No data is collected from visitors.</div>
+</section>
+</main>
+<footer class="wrap">An independent, not-for-profit project.</footer>
+</body></html>
