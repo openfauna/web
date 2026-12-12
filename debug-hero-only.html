@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenFauna · Tecnología abierta para proteger a los animales</title>
+<meta name="description" content="OpenFauna: herramientas tecnológicas abiertas, independientes y gratuitas para voluntarios y asociaciones de protección animal en España.">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="OpenFauna · Tecnología abierta para proteger a los animales">
+<meta property="og:description" content="Herramientas tecnológicas abiertas, independientes y gratuitas para voluntarios y asociaciones de protección animal en España.">
+<meta property="og:image" content="https://openfauna.org/assets/og-image.jpg">
+<meta property="og:url" content="https://openfauna.org/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--pine:#2F5D50;--pine-dark:#244840;--olive:#6E8B3D;--amber:#E09F3E;--red:#C0392B;--cream:#F6F2E9;--ink:#2B2A24;--line:#E2DCCD;--muted:#4a4940;--gap:clamp(48px,8vw,88px)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+
+/* slim brand bar */
+.topbar-wrap{background:var(--pine)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo-img{height:40px;width:auto;display:block}
+.lang{display:flex;gap:10px;font-size:13px}
+.lang a{color:var(--cream);opacity:.65;text-decoration:none}
+.lang a.on{opacity:1;font-weight:700;text-decoration:underline}
+
+/* hero */
+.hero{padding:var(--gap) 0 calc(var(--gap) * .75)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:center}
+@media(min-width:860px){.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:50px}}
+.hero-copy h1{margin:0 0 18px;font:700 clamp(32px,6vw,52px)/1.12 Georgia,"Times New Roman",serif;color:var(--pine)}
+.hero-copy .lead{margin:0;font-size:18px;line-height:1.55;color:var(--muted);max-width:46ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-top:30px}
+.btn{display:inline-block;background:var(--pine);color:var(--cream);font-weight:700;font-size:15px;padding:13px 24px;border-radius:999px;text-decoration:none}
+.btn:hover{background:var(--pine-dark)}
+.btn-quiet{display:inline-flex;align-items:center;gap:6px;color:var(--pine);font-weight:600;font-size:15px;text-decoration:none}
+.btn-quiet:hover{text-decoration:underline}
+.hero-photo{margin:0;width:100%;border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 14px 34px rgba(47,93,80,.18)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media(prefers-reduced-motion:no-preference){
+.hero-copy{animation:rise .6s ease both}
+.hero-photo{animation:rise .7s .08s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+}
+
+main{padding:0}
+section{padding:var(--gap) 0}
+#proyectos{padding-top:0}
+#principios,#contacto{border-top:1px solid var(--line)}
+h2{font:700 26px/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin:0 0 26px}
+
+/* featured (LIVE) project */
+.project-feat{display:flex;gap:24px;align-items:flex-start;background:#fff;border-radius:20px;padding:30px 30px 32px;box-shadow:0 1px 3px rgba(47,93,80,.1);margin-bottom:18px}
+.project-feat-icon{flex:none;width:58px;height:58px;border-radius:14px;background:#EFEADA;display:flex;align-items:center;justify-content:center;color:var(--pine)}
+.project-feat-icon svg{width:30px;height:30px}
+.project-feat-body h3{margin:12px 0 10px;font-size:23px}
+.project-feat-body p{margin:0 0 20px;font-size:15.5px;color:var(--muted);max-width:60ch}
+
+.b{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.b-live{background:var(--amber);color:var(--ink)}
+.b-dev{background:#E8EDDD;color:#4c6329}
+.b-soon{background:#F1ECE0;color:#6b6a60}
+
+/* minor projects */
+.project-grid-minor{display:grid;gap:14px}
+@media(min-width:640px){.project-grid-minor{grid-template-columns:1fr 1fr}}
+.project-minor{background:#fff;border-radius:16px;padding:22px 22px 24px}
+.project-minor-icon{width:42px;height:42px;border-radius:10px;background:#EFEADA;display:flex;align-items:center;justify-content:center;color:var(--pine);margin-bottom:14px}
+.project-minor-icon svg{width:22px;height:22px}
+.project-minor h3{margin:0 0 6px;font-size:17px}
+.project-minor p{margin:0;font-size:14.5px;color:var(--muted)}
+
+/* principles, 2x2 */
+.principios-grid{display:grid;gap:26px 30px}
+@media(min-width:640px){.principios-grid{grid-template-columns:1fr 1fr}}
+.principio b{display:block;font:700 24px/1.2 Georgia,"Times New Roman",serif;color:var(--pine);margin-bottom:7px}
+.principio span{font-size:15px;color:var(--muted)}
+
+#contacto a{color:var(--pine);font-weight:600}
+.note{background:#fff;border-left:5px solid var(--olive);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--muted);margin-top:16px}
+
+/* footer */
+.site-footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:13px;color:#6b6a60}
+.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:center;margin-bottom:12px}
+.footer-row .lang a{color:#6b6a60;opacity:1}
+.footer-row .lang a.on{color:var(--pine);font-weight:700;text-decoration:underline}
+.credits{margin:0;max-width:72ch}
+.credits a{color:var(--pine)}
+</style></head><body>
+
+<header class="topbar-wrap"><div class="wrap topbar">
+<img class="logo-img" src="/assets/logo-dark.png" alt="OpenFauna" height="40">
+<nav class="lang"><a href="/" class="on">ES</a><a href="/en/">EN</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<h1>Tecnología abierta para proteger a los animales</h1>
+<p class="lead">Construimos herramientas gratuitas y de código abierto que quitan trabajo a quienes ya dedican su tiempo a cuidar animales.</p>
+<div class="cta-row">
+<a class="btn" href="#proyectos">Ver proyectos</a>
+<a class="btn-quiet" href="https://github.com/openfauna">Código ↗</a>
+</div>
+</div>
+<figure class="hero-photo">
+<picture>
+<source srcset="/assets/photos/hero.webp" type="image/webp">
+<img src="/assets/photos/hero.jpg" alt="Colonia de gatos callejeros comiendo en una escollera junto al mar" loading="eager">
+</picture>
+</figure>
+</div></section>
+
+<div id="probe" style="position:fixed;top:0;left:0;background:yellow;color:black;font:14px monospace;z-index:99999;padding:6px;white-space:pre"></div>
+<script>
+function rectsOf(sel){return [...document.querySelectorAll(sel)].map(e=>{const r=e.getBoundingClientRect();return e.tagName+"."+e.className.toString().slice(0,20)+" w="+Math.round(r.width)+" right="+Math.round(r.right);});}
+document.getElementById('probe').textContent =
+ "innerWidth="+window.innerWidth+"\n"+
+ "bodyScrollW="+document.body.scrollWidth+"\n"+
+ rectsOf('header,.hero,.hero-grid,.hero-copy,.hero-photo,picture,img,h1').join("\n");
+</script></body></html>
